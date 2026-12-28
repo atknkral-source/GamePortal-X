@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>GamePortal X — Enter the Game World.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">G<span>X</span></span><span class="brand-copy">GAMEPORTAL <b>X</b><small>ENTER THE GAME WORLD.</small></span></a>
+    <nav><a href="#store">Mağaza</a><a href="#about">Hakkımızda</a></nav>
+    <div class="top-actions">
+      <button class="ghost-btn" id="libraryBtn">Kütüphanem</button>
+      <button class="primary-btn small" id="accountBtn">Giriş Yap</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> OYUN DÜNYASINA GİRİŞ</div>
+        <h1>OYUN DÜNYASI<br><span>SENİ BEKLİYOR.</span></h1>
+        <p>Yeni dünyalar keşfet. Koleksiyonunu oluştur. Oyun deneyimini tek bir yerde yaşa.</p>
+        <a class="primary-btn" href="#store">MAĞAZAYI KEŞFET <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="core"><div class="core-inner">G<span>X</span></div></div>
+        <div class="float-tag tag-top">DISCOVER <b>01</b></div>
+        <div class="float-tag tag-bottom">PLAY YOUR WAY <b>XP</b></div>
+      </div>
+      <div class="hero-foot"><span>01 / GAMEPORTAL X</span><span>DISCOVER · COLLECT · PLAY</span></div>
+    </section>
+
+    <section class="store-section" id="store">
+      <div class="section-heading"><div><div class="eyebrow"><i></i> KOLEKSİYON</div><h2>OYUN MAĞAZASI</h2></div><span class="section-note" id="gameCount">KATALOĞU YÜKLENİYOR...</span></div>
+      <div class="toolbar"><input id="searchInput" type="search" placeholder="Oyun ara..."><select id="sortSelect"><option value="newest">En yeni</option><option value="price-low">Fiyat: düşükten yükseğe</option><option value="price-high">Fiyat: yüksekten düşüğe</option><option value="name">İsme göre</option></select></div>
+      <div class="game-grid" id="gameGrid"><div class="empty-state">Oyun kataloğu hazırlanıyor...</div></div>
+    </section>
+
+    <section class="about-section" id="about"><div class="about-symbol">GX</div><div><div class="eyebrow"><i></i> BİZ KİMİZ?</div><h2>OYUNUN YENİ<br><span>ADRESİ.</span></h2><p>GamePortal X, oyunları keşfetmek ve dijital koleksiyonunu tek bir yerde yönetmek için tasarlanan bir platformdur.</p></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">G<span>X</span></span><span class="brand-copy">GAMEPORTAL <b>X</b><small>ENTER THE GAME WORLD.</small></span></a><span>© 2026 GAMEPORTAL X · Tüm hakları saklıdır.</span></footer>
+
+  <dialog id="accountDialog" class="modal">
+    <button class="modal-close" data-close>×</button><div class="eyebrow"><i></i> HESABIN</div><h3 id="accountTitle">GAMEPORTAL X'E GİRİŞ</h3>
+    <form id="authForm"><label>E-posta<input type="email" id="email" required autocomplete="email" placeholder="ornek@mail.com"></label><label>Şifre<input type="password" id="password" required minlength="6" autocomplete="current-password" placeholder="En az 6 karakter"></label><button class="primary-btn full" type="submit" id="authSubmit">GİRİŞ YAP</button></form>
+    <p class="modal-switch" id="authSwitch">Hesabın yok mu? <button type="button" id="toggleAuth">Kayıt ol</button></p><p class="notice" id="authMessage"></p>
+  </dialog>
+
+  <dialog id="libraryDialog" class="modal wide-modal"><button class="modal-close" data-close>×</button><div class="eyebrow"><i></i> OYUN KOLEKSİYONUN</div><h3>KÜTÜPHANEM</h3><div id="libraryContent" class="library-content">Kütüphaneni görmek için giriş yap.</div></dialog>
+
+  <dialog id="gameDialog" class="modal"><button class="modal-close" data-close>×</button><div id="gameDetails"></div></dialog>
+
+  <dialog id="adminDialog" class="modal wide-modal"><button class="modal-close" data-close>×</button><div class="eyebrow"><i></i> YÖNETİM</div><h3>OYUN YÖNETİMİ</h3>
+    <form id="gameForm" class="admin-form">
+      <label>Oyun adı<input id="gameName" required maxlength="80"></label>
+      <label>Fiyat (₺)<input id="gamePrice" type="number" min="0" step="0.01" required></label>
+      <label class="full-field">Açıklama<textarea id="gameDescription" rows="3" maxlength="1200"></textarea></label>
+      <label>Kapak görseli<input id="gameCover" type="file" accept="image/*" required></label>
+      <label>Oyun dosyası<input id="gameFile" type="file" required></label>
+      <button class="primary-btn full-field" type="submit">OYUNU YAYINLA</button>
+    </form>
+    <div id="adminGames" class="admin-list"></div><p class="notice" id="adminMessage"></p>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
